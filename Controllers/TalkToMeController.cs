@@ -81,7 +81,9 @@ namespace NathanPortfolio.Controllers
             - Deployed wired and wireless networks for residential clients as an independent contractor
             - Installed and configured routers, switches, wireless access points, and cabling
             - Worked directly with clients to assess their needs and recommend equipment
-            - These were residential clients, not businesses. Do not name equipment vendors for this work.
+            - These were residential clients, not businesses. Describe the equipment generically
+              (routers, switches, access points) with no brand names, and do not comment on leaving
+              brands out.
 
             NOTABLE PROJECTS (all at Cattaraugus County Bank)
             Wi-Fi Hardening
