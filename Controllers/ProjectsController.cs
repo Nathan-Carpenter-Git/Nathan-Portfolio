@@ -27,6 +27,21 @@ namespace NathanPortfolio.Controllers
             }
         ];
 
+        // Browser extensions published to the Chrome Web Store and Firefox Add-ons.
+        private static readonly List<BrowserExtension> PublishedExtensions =
+        [
+            new BrowserExtension
+            {
+                Title = "no-spoil",
+                CoverUrl = "/shared/extensions/no-spoil-cover.png",
+                ShortText = "Hides video lengths, progress bars and chapters on YouTube, so the length of a video can't spoil how it ends. Open source, with no data collection.",
+                PublishedAt = new DateTimeOffset(2026, 12, 3, 0, 0, 0, TimeSpan.Zero),
+                ChromeUrl = "https://chromewebstore.google.com/detail/no-spoil/hdedjeoaipopbgcpckjjfjgkjbfilidm",
+                FirefoxUrl = "https://addons.mozilla.org/en-US/firefox/addon/no-spoil/",
+                SourceUrl = "https://github.com/Nathan-Carpenter-Git/no-spoil"
+            }
+        ];
+
         public async Task<IActionResult> Index()
         {
             var reposTask = LoadReposAsync();
@@ -40,6 +55,7 @@ namespace NathanPortfolio.Controllers
             {
                 PinnedRepos = repos,
                 GitHubAvailable = gitHubAvailable,
+                Extensions = PublishedExtensions,
                 RecentGames = games,
                 ItchAvailable = itchAvailable
             };

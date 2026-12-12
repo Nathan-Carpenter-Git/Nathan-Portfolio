@@ -2519,6 +2519,47 @@ body {
     letter-spacing: 0.08em;
 }
 
+/* ── Extension cards (a game card with store links instead of one target) ── */
+.extension-card-cover {
+    aspect-ratio: 440 / 280;
+}
+
+.extension-card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.extension-card-link {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    color: var(--accent-cyan);
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    border-radius: 6px;
+    padding: 8px 6px;
+    flex: 1 1 0;
+    text-align: center;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+    .extension-card-link:hover,
+    .extension-card-link:focus-visible {
+        color: var(--bg-deep);
+        background: var(--accent-cyan);
+        border-color: var(--accent-cyan);
+        box-shadow: var(--glow-sm);
+    }
+
+.extension-card-link-quiet {
+    color: var(--text-muted);
+    border-color: var(--border-subtle);
+}
+
 @media (max-width: 768px) {
     .repo-grid,
     .game-grid {
