@@ -27,18 +27,35 @@ namespace NathanPortfolio.Controllers
             }
         ];
 
-        // Browser extensions published to the Chrome Web Store and Firefox Add-ons.
-        private static readonly List<BrowserExtension> PublishedExtensions =
+        // Shipped apps and tools that aren't games, newest first.
+        private static readonly List<FeaturedProject> FeaturedProjects =
         [
-            new BrowserExtension
+            new FeaturedProject
+            {
+                Title = "Stack?",
+                Kind = "Discord bot",
+                CoverUrl = "/shared/bots/stack-bot-cover.png",
+                ShortText = "Gets a group together for a game. One /stack command posts a panel with In, Tentative and Out buttons that stays at the bottom of the channel, with a reserve line and a temporary role for the group.",
+                PublishedAt = new DateTimeOffset(2026, 12, 15, 0, 0, 0, TimeSpan.Zero),
+                Links =
+                [
+                    new ProjectLink { Label = "Add to Discord", Url = "https://discord.com/oauth2/authorize?client_id=1582494582581493812", AriaLabel = "Add Stack? to a Discord server" },
+                    new ProjectLink { Label = "Source", Url = "https://github.com/Nathan-Carpenter-Git/stack-bot", AriaLabel = "Stack? source code on GitHub", Quiet = true }
+                ]
+            },
+            new FeaturedProject
             {
                 Title = "no-spoil",
+                Kind = "Browser extension",
                 CoverUrl = "/shared/extensions/no-spoil-cover.png",
                 ShortText = "Hides video lengths, progress bars and chapters on YouTube, so the length of a video can't spoil how it ends. Open source, with no data collection.",
                 PublishedAt = new DateTimeOffset(2026, 12, 3, 0, 0, 0, TimeSpan.Zero),
-                ChromeUrl = "https://chromewebstore.google.com/detail/no-spoil/hdedjeoaipopbgcpckjjfjgkjbfilidm",
-                FirefoxUrl = "https://addons.mozilla.org/en-US/firefox/addon/no-spoil/",
-                SourceUrl = "https://github.com/Nathan-Carpenter-Git/no-spoil"
+                Links =
+                [
+                    new ProjectLink { Label = "Chrome", Url = "https://chromewebstore.google.com/detail/no-spoil/hdedjeoaipopbgcpckjjfjgkjbfilidm", AriaLabel = "no-spoil on the Chrome Web Store" },
+                    new ProjectLink { Label = "Firefox", Url = "https://addons.mozilla.org/en-US/firefox/addon/no-spoil/", AriaLabel = "no-spoil on Firefox Add-ons" },
+                    new ProjectLink { Label = "Source", Url = "https://github.com/Nathan-Carpenter-Git/no-spoil", AriaLabel = "no-spoil source code on GitHub", Quiet = true }
+                ]
             }
         ];
 
@@ -55,7 +72,7 @@ namespace NathanPortfolio.Controllers
             {
                 PinnedRepos = repos,
                 GitHubAvailable = gitHubAvailable,
-                Extensions = PublishedExtensions,
+                FeaturedProjects = FeaturedProjects,
                 RecentGames = games,
                 ItchAvailable = itchAvailable
             };

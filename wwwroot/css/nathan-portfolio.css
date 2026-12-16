@@ -2519,19 +2519,46 @@ body {
     letter-spacing: 0.08em;
 }
 
-/* ── Extension cards (a game card with store links instead of one target) ── */
-.extension-card-cover {
+/* ── Project cards (a game card with a kind tag and several links instead of one target) ── */
+.project-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card-cover {
     aspect-ratio: 440 / 280;
 }
 
-.extension-card-links {
+.project-card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card-kind {
+    align-self: flex-start;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-cyan);
+    background: rgba(0, 229, 255, 0.08);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    padding: 3px 8px;
+    margin-bottom: 10px;
+}
+
+.project-card-links {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 16px;
+    /* Keeps the links of cards in one row level with each other. */
+    margin-top: auto;
+    padding-top: 16px;
 }
 
-.extension-card-link {
+.project-card-link {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 0.72rem;
     text-transform: uppercase;
@@ -2547,15 +2574,15 @@ body {
     transition: all 0.2s ease;
 }
 
-    .extension-card-link:hover,
-    .extension-card-link:focus-visible {
+    .project-card-link:hover,
+    .project-card-link:focus-visible {
         color: var(--bg-deep);
         background: var(--accent-cyan);
         border-color: var(--accent-cyan);
         box-shadow: var(--glow-sm);
     }
 
-.extension-card-link-quiet {
+.project-card-link-quiet {
     color: var(--text-muted);
     border-color: var(--border-subtle);
 }

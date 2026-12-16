@@ -2,7 +2,7 @@
 
 @{
     ViewData["Title"] = "Projects";
-    ViewData["Description"] = "A look at Nathan Carpenter's software and infrastructure projects, including pinned GitHub repositories, browser extensions, and games on itch.io.";
+    ViewData["Description"] = "A look at Nathan Carpenter's software and infrastructure projects, including pinned GitHub repositories, apps and tools like browser extensions and Discord bots, and games on itch.io.";
 }
 
 @section Head {
@@ -14,7 +14,7 @@
     <div class="section-label">05</div>
     <h1 class="section-heading">My <span>Projects</span></h1>
     <p class="projects-intro">
-        A live feed of what I'm building: pinned repositories straight from GitHub, browser extensions on the Chrome and Firefox stores, and the latest games I've shipped on itch.io.
+        A live feed of what I'm building: pinned repositories straight from GitHub, apps and tools I've shipped, from browser extensions to Discord bots, and the latest games I've released on itch.io.
     </p>
 </section>
 
@@ -62,45 +62,41 @@
 <div class="nc-divider"></div>
 
 <!-- ══════════════════════════════
-     BROWSER EXTENSIONS
+     APPS & TOOLS
 ══════════════════════════════ -->
-@if (Model.Extensions.Count > 0)
+@if (Model.FeaturedProjects.Count > 0)
 {
     <section class="nc-section reveal">
         <div class="section-label">05.2</div>
-        <h2 class="section-heading">Browser <span>Extensions</span></h2>
+        <h2 class="section-heading">Apps &amp; <span>Tools</span></h2>
 
         <div class="game-grid">
-            @foreach (var extension in Model.Extensions)
+            @foreach (var project in Model.FeaturedProjects)
             {
-                <article class="game-card extension-card reveal">
-                    @if (!string.IsNullOrEmpty(extension.CoverUrl))
+                <article class="game-card project-card reveal">
+                    @if (!string.IsNullOrEmpty(project.CoverUrl))
                     {
-                        <div class="game-card-cover extension-card-cover">
-                            <img src="@extension.CoverUrl" alt="@extension.Title" width="440" height="280" loading="lazy" decoding="async" />
+                        <div class="game-card-cover project-card-cover">
+                            <img src="@project.CoverUrl" alt="" width="440" height="280" loading="lazy" decoding="async" />
                         </div>
                     }
-                    <div class="game-card-body">
-                        <h3 class="game-card-title">@extension.Title</h3>
-                        <p class="game-card-desc">@extension.ShortText</p>
-                        @if (extension.PublishedAt.HasValue)
+                    <div class="game-card-body project-card-body">
+                        <p class="project-card-kind">@project.Kind</p>
+                        <h3 class="game-card-title">@project.Title</h3>
+                        <p class="game-card-desc">@project.ShortText</p>
+                        @if (project.PublishedAt.HasValue)
                         {
-                            <p class="game-card-date">Published @extension.PublishedAt.Value.ToString("MMM yyyy")</p>
+                            <p class="game-card-date">Published @project.PublishedAt.Value.ToString("MMM yyyy")</p>
                         }
-                        <div class="extension-card-links">
-                            @if (!string.IsNullOrEmpty(extension.ChromeUrl))
-                            {
-                                <a class="extension-card-link" href="@extension.ChromeUrl" target="_blank" rel="noopener" aria-label="@extension.Title on the Chrome Web Store">Chrome</a>
-                            }
-                            @if (!string.IsNullOrEmpty(extension.FirefoxUrl))
-                            {
-                                <a class="extension-card-link" href="@extension.FirefoxUrl" target="_blank" rel="noopener" aria-label="@extension.Title on Firefox Add-ons">Firefox</a>
-                            }
-                            @if (!string.IsNullOrEmpty(extension.SourceUrl))
-                            {
-                                <a class="extension-card-link extension-card-link-quiet" href="@extension.SourceUrl" target="_blank" rel="noopener" aria-label="@extension.Title source code on GitHub">Source</a>
-                            }
-                        </div>
+                        @if (project.Links.Count > 0)
+                        {
+                            <div class="project-card-links">
+                                @foreach (var link in project.Links)
+                                {
+                                    <a class="project-card-link@(link.Quiet ? " project-card-link-quiet" : "")" href="@link.Url" target="_blank" rel="noopener" aria-label="@link.AriaLabel">@link.Label</a>
+                                }
+                            </div>
+                        }
                     </div>
                 </article>
             }
