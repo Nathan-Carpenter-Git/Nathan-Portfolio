@@ -39,7 +39,8 @@ namespace NathanPortfolio.Controllers
                 PublishedAt = new DateTimeOffset(2026, 12, 15, 0, 0, 0, TimeSpan.Zero),
                 Links =
                 [
-                    new ProjectLink { Label = "View on GitHub", Url = "https://github.com/Nathan-Carpenter-Git/stack-bot", AriaLabel = "Stack? source code on GitHub" }
+                    new ProjectLink { Label = "Add to Discord", Url = "https://discord.com/oauth2/authorize?client_id=1582494582581493812", AriaLabel = "Add Stack? to a Discord server" },
+                    new ProjectLink { Label = "Source", Url = "https://github.com/Nathan-Carpenter-Git/stack-bot", AriaLabel = "Stack? source code on GitHub", Quiet = true }
                 ]
             },
             new FeaturedProject
