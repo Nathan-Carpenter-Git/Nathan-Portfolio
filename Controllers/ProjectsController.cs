@@ -42,6 +42,19 @@ namespace NathanPortfolio.Controllers
             }
         ];
 
+        // Discord bots, self-hosted and open source on GitHub.
+        private static readonly List<DiscordBot> DiscordBots =
+        [
+            new DiscordBot
+            {
+                Title = "Stack?",
+                CoverUrl = "/shared/bots/stack-bot-cover.png",
+                ShortText = "Gets a group together for a game. One /stack command posts a panel with In, Tentative and Out buttons that stays at the bottom of the channel, with a reserve line and a temporary role for the group.",
+                PublishedAt = new DateTimeOffset(2026, 12, 15, 0, 0, 0, TimeSpan.Zero),
+                SourceUrl = "https://github.com/Nathan-Carpenter-Git/stack-bot"
+            }
+        ];
+
         public async Task<IActionResult> Index()
         {
             var reposTask = LoadReposAsync();
@@ -56,6 +69,7 @@ namespace NathanPortfolio.Controllers
                 PinnedRepos = repos,
                 GitHubAvailable = gitHubAvailable,
                 Extensions = PublishedExtensions,
+                DiscordBots = DiscordBots,
                 RecentGames = games,
                 ItchAvailable = itchAvailable
             };

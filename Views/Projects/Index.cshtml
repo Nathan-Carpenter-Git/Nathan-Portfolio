@@ -2,7 +2,7 @@
 
 @{
     ViewData["Title"] = "Projects";
-    ViewData["Description"] = "A look at Nathan Carpenter's software and infrastructure projects, including pinned GitHub repositories, browser extensions, and games on itch.io.";
+    ViewData["Description"] = "A look at Nathan Carpenter's software and infrastructure projects, including pinned GitHub repositories, browser extensions, Discord bots, and games on itch.io.";
 }
 
 @section Head {
@@ -14,7 +14,7 @@
     <div class="section-label">05</div>
     <h1 class="section-heading">My <span>Projects</span></h1>
     <p class="projects-intro">
-        A live feed of what I'm building: pinned repositories straight from GitHub, browser extensions on the Chrome and Firefox stores, and the latest games I've shipped on itch.io.
+        A live feed of what I'm building: pinned repositories straight from GitHub, browser extensions on the Chrome and Firefox stores, Discord bots, and the latest games I've shipped on itch.io.
     </p>
 </section>
 
@@ -111,10 +111,51 @@
 }
 
 <!-- ══════════════════════════════
+     DISCORD BOTS
+══════════════════════════════ -->
+@if (Model.DiscordBots.Count > 0)
+{
+    <section class="nc-section reveal">
+        <div class="section-label">05.3</div>
+        <h2 class="section-heading">Discord <span>Bots</span></h2>
+
+        <div class="game-grid">
+            @foreach (var bot in Model.DiscordBots)
+            {
+                <article class="game-card extension-card reveal">
+                    @if (!string.IsNullOrEmpty(bot.CoverUrl))
+                    {
+                        <div class="game-card-cover extension-card-cover">
+                            <img src="@bot.CoverUrl" alt="A @bot.Title panel in Discord" width="440" height="280" loading="lazy" decoding="async" />
+                        </div>
+                    }
+                    <div class="game-card-body">
+                        <h3 class="game-card-title">@bot.Title</h3>
+                        <p class="game-card-desc">@bot.ShortText</p>
+                        @if (bot.PublishedAt.HasValue)
+                        {
+                            <p class="game-card-date">Published @bot.PublishedAt.Value.ToString("MMM yyyy")</p>
+                        }
+                        @if (!string.IsNullOrEmpty(bot.SourceUrl))
+                        {
+                            <div class="extension-card-links">
+                                <a class="extension-card-link" href="@bot.SourceUrl" target="_blank" rel="noopener" aria-label="@bot.Title source code on GitHub">View on GitHub</a>
+                            </div>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+    </section>
+
+    <div class="nc-divider"></div>
+}
+
+<!-- ══════════════════════════════
      ITCH.IO LATEST GAMES
 ══════════════════════════════ -->
 <section class="nc-section reveal">
-    <div class="section-label">05.3</div>
+    <div class="section-label">05.4</div>
     <h2 class="section-heading">Latest <span>Games</span></h2>
 
     @if (Model.ItchAvailable && Model.RecentGames.Count > 0)
