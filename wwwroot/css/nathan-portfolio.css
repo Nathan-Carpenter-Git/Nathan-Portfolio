@@ -483,7 +483,8 @@ html, body {
 /* Hero - Phone */
 @media (max-width: 768px) {
     .hero-section {
-        min-height: 100svh;
+        /* Fill the first screen below the fixed 64px nav, so the content centers in what is visible. */
+        min-height: calc(100svh - 64px);
         padding: 90px 22px 70px;
         align-items: flex-start;
         flex-direction: column;
@@ -491,6 +492,8 @@ html, body {
     }
 
     .hero-section > div:first-child {
+        /* In a column, growing would stretch this block to the full height and pin its content to the top. */
+        flex: 0 0 auto;
         width: 100%;
         max-width: 100%;
     }
