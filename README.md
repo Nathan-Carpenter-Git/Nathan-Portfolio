@@ -14,19 +14,31 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/home.png" width="760" alt="The home page: Nathan Carpenter's name and tagline beside an interactive terminal listing commands such as whoami, skills and resume">
+  <img src="docs/screenshots/home.png" height="360" alt="The home page: Nathan Carpenter's name and tagline beside an interactive terminal listing commands such as whoami, skills and resume">
   &nbsp;
-  <img src="docs/screenshots/home-mobile.png" width="170" alt="The home page on a phone">
+  <img src="docs/screenshots/home-mobile.png" height="360" alt="The home page on a phone">
 </p>
 
 ## Pages
 
-| | |
-| --- | --- |
-| <img src="docs/screenshots/projects.png" alt="The Apps and Tools section of the Projects page, with cards for the Stack? Discord bot and the no-spoil browser extension"> | <img src="docs/screenshots/talk-to-me.png" alt="The Talk To Me page, answering a question about certifications"> |
-| **Projects:** pinned GitHub repositories, apps and tools, and the latest games on itch.io. | **Talk To Me:** an AI chat that answers questions about my experience, as me. |
-| <img src="docs/screenshots/tic-tac-toe.png" alt="A game of tic tac toe in progress against the site"> | <img src="docs/screenshots/contact.png" alt="The contact form, with LinkedIn, GitHub and itch.io links beside it"> |
-| **Tic Tac Toe:** play against a minimax AI that runs on the server. | **Contact:** a form protected by a Cloudflare Turnstile captcha. |
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/projects.png" alt="The Apps and Tools section of the Projects page, with cards for the Stack? Discord bot and the no-spoil browser extension"></td>
+    <td width="50%"><img src="docs/screenshots/talk-to-me.png" alt="The Talk To Me page, answering a question about certifications"></td>
+  </tr>
+  <tr>
+    <td><b>Projects:</b> pinned GitHub repositories, apps and tools, and the latest games on itch.io.</td>
+    <td><b>Talk To Me:</b> an AI chat that answers questions about my experience, as me.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/tic-tac-toe.png" alt="A game of tic tac toe in progress against the site"></td>
+    <td><img src="docs/screenshots/contact.png" alt="The contact form, with LinkedIn, GitHub and itch.io links beside it"></td>
+  </tr>
+  <tr>
+    <td><b>Tic Tac Toe:</b> play against a minimax AI that runs on the server.</td>
+    <td><b>Contact:</b> a form protected by a Cloudflare Turnstile captcha.</td>
+  </tr>
+</table>
 
 ### Home
 
